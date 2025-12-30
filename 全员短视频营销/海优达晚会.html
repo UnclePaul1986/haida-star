@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>海达星计划 2026 | 全员导览</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Noto+Sans+SC:wght@300;500;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-purple: #bc13fe;
+            --neon-pink: #ff00c1;
+            --neon-green: #00ff9d;
+            --neon-yellow: #fff000;
+            --neon-orange: #ff7b00;
+            --dark-bg: #050b18;
+            --glass: rgba(255, 255, 255, 0.08);
+        }
+
+        /* 基础样式优化 */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body, html { 
+            height: 100%; width: 100%; 
+            background-color: var(--dark-bg); 
+            color: #fff; 
+            font-family: 'Noto Sans SC', sans-serif; 
+            overflow: hidden; 
+        }
+
+        .aurora-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(0, 243, 255, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(188, 19, 254, 0.15) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        /* 页面切换逻辑 */
+        .page {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: none; flex-direction: column; justify-content: center; align-items: center;
+            padding: 20px; text-align: center; opacity: 0; transition: 0.4s ease;
+        }
+        .page.active { display: flex; opacity: 1; }
+
+        /* 顶部进度条 */
+        .progress-container { position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: rgba(255,255,255,0.1); z-index: 100; }
+        #progress-fill { height: 100%; width: 20%; background: var(--neon-blue); box-shadow: 0 0 10px var(--neon-blue); transition: 0.4s; }
+
+        /* 文字与形象 */
+        h1 { font-family: 'Orbitron'; font-size: 2.5rem; text-shadow: 0 0 15px var(--neon-blue); margin-bottom: 5px; }
+        h2 { font-family: 'Orbitron'; font-size: 1.2rem; letter-spacing: 3px; margin-bottom: 10px; }
+        .mascot-img { width: 120px; filter: drop-shadow(0 0 15px var(--neon-blue)); margin-bottom: 15px; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        /* 移动端卡片优化 */
+        .content-card {
+            background: var(--glass); backdrop-filter: blur(15px); border-radius: 15px;
+            padding: 25px; border: 1px solid rgba(255, 255, 255, 0.1); width: 100%; max-width: 350px;
+            margin-bottom: 10px;
+        }
+
+        .nav-btn {
+            margin-top: 20px; padding: 12px 40px; background: transparent;
+            border: 2px solid var(--neon-blue); color: var(--neon-blue);
+            font-family: 'Orbitron'; font-weight: bold; font-size: 1rem;
+            border-radius: 30px; cursor: pointer; transition: 0.3s;
+        }
+        .nav-btn:active { background: var(--neon-blue); color: #000; }
+
+        /* 奖励页面专属样式 */
+        .reward-title {
+            font-size: 1.5rem; font-family: 'Orbitron'; margin-bottom: 5px;
+            text-shadow: 0 0 10px currentColor;
+        }
+        
+        .reward-subtitle {
+            font-size: 0.9rem; color: #ccc; margin-bottom: 20px;
+            font-weight: 300;
+        }
+        
+        .reward-points {
+            font-size: 2.5rem; font-weight: 900; margin: 15px 0;
+            font-family: 'Orbitron';
+            text-shadow: 0 0 15px;
+        }
+        
+        .reward-desc {
+            font-size: 0.85rem; line-height: 1.5; color: #e6e6e6;
+            padding: 0 10px; margin-bottom: 10px;
+        }
+        
+        .reward-icon {
+            font-size: 2.5rem; margin: 15px 0; animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .highlight-text {
+            color: var(--neon-yellow); font-weight: 500;
+            margin: 10px 0;
+        }
+        
+        /* 能量值动画 */
+        .energy-glow {
+            animation: energyPulse 1.5s infinite alternate;
+        }
+        
+        @keyframes energyPulse {
+            from { text-shadow: 0 0 10px currentColor; }
+            to { text-shadow: 0 0 20px currentColor, 0 0 30px currentColor; }
+        }
+        
+        /* 页面专属颜色 */
+        .page-4 { color: var(--neon-blue); }
+        .page-5 { color: var(--neon-green); }
+        .page-6 { color: var(--neon-purple); }
+        .page-7 { color: var(--neon-orange); }
+        .page-8 { color: var(--neon-pink); }
+        .page-9 { color: var(--neon-yellow); }
+
+        /* 礼物卡片样式 */
+        .gift-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+            border-radius: 12px; padding: 15px; margin: 10px 0;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: left;
+        }
+        
+        .gift-card h4 {
+            color: #fff; font-size: 0.9rem; margin-bottom: 5px;
+            display: flex; justify-content: space-between;
+        }
+        
+        .gift-card .points {
+            color: var(--neon-yellow); font-family: 'Orbitron';
+        }
+        
+        .gift-card p {
+            font-size: 0.75rem; color: #aaa; line-height: 1.4;
+        }
+
+        /* 扫码页优化 */
+        .qr-section { margin-top: 15px; }
+        .qr-code { width: 150px; height: 150px; border: 2px solid var(--neon-blue); padding: 5px; background: #fff; border-radius: 10px; }
+        .join-link { margin-top: 15px; color: var(--neon-blue); font-size: 0.7rem; text-decoration: underline; word-break: break-all; opacity: 0.6; }
+
+    </style>
+</head>
+<body>
+
+    <div class="aurora-bg"></div>
+    <div class="progress-container"><div id="progress-fill"></div></div>
+
+    <!-- P1: 欢迎页 -->
+    <div id="page1" class="page active">
+        <img src="star_d_mascot.png" alt="Star-D" class="mascot-img">
+        <h1>HAIDA STAR</h1>
+        <h2>海达星计划 · 2026</h2>
+        <p style="font-size: 0.85rem; color: #aaa; padding: 0 10px;">让每一个点赞都有价值<br>让每一份创意都能变现</p>
+        <button class="nav-btn" onclick="nextPage(2)">立即开启任务 ➔</button>
+    </div>
+
+    <!-- P2: 时间轴 -->
+    <div id="page2" class="page">
+        <h2>MISSION ROADMAP</h2>
+        <div class="content-card">
+            <div class="rule-item"><h4>1月 · 启动月</h4><p>基础互动预热，积分简单赚</p></div>
+            <div class="rule-item" style="border-color:var(--neon-purple)"><h4>2-3月 · 养成期</h4><p>投稿素材与出镜，赢取高倍积分</p></div>
+            <div class="rule-item" style="border-color:var(--neon-pink)"><h4>4-6月 · 深化期</h4><p>部门PK战开启，争夺年度大奖</p></div>
+        </div>
+        <button class="nav-btn" onclick="nextPage(3)">怎么赚积分？ ➔</button>
+    </div>
+
+    <!-- P3: 积分规则 -->
+    <div id="page3" class="page">
+        <h2>POINTS RULES</h2>
+        <div class="content-card">
+            <div class="rule-item"><h4>点赞+观看</h4><p>+1 分 / 条</p></div>
+            <div class="rule-item"><h4>5字以上评论</h4><p>+3 分 / 条</p></div>
+            <div class="rule-item"><h4>转发朋友圈/群</h4><p>+5 分 / 条</p></div>
+            <div class="rule-item" style="border-color:var(--neon-purple)"><h4>投稿素材/出镜</h4><p>+10 至 50 分 / 条</p></div>
+        </div>
+        <button class="nav-btn" onclick="nextPage(4)">解锁能量商城 ➔</button>
+    </div>
+
+    <!-- ========== 6个奖励页面 ========== -->
+
+    <!-- P4: 即时小确幸 -->
+    <div id="page4" class="page page-4">
+        <h2 style="color: var(--neon-blue)">ENERGY LEVEL 1</h2>
+        <div class="content-card">
+            <div class="reward-icon">💫</div>
+            <div class="reward-title" style="color: var(--neon-blue)">即时小确幸</div>
+            <div class="reward-subtitle">工作疲惫时的小惊喜，积分就能马上兑换！</div>
+            
+            <div class="gift-card" style="border-left: 3px solid var(--neon-blue)">
+                <h4>暖心奶茶券 <span class="points">10 PTS</span></h4>
+                <p>午后困倦，来杯温暖。选择你爱的口味，让甜蜜驱散疲惫。</p>
+            </div>
+            
+            <div class="gift-card" style="border-left: 3px solid var(--neon-blue)">
+                <h4>幸运红包 <span class="points">20-50 PTS</span></h4>
+                <p>随机金额的惊喜，可能是咖啡钱，也可能是一顿丰盛午餐！</p>
+            </div>
+            
+            <div class="gift-card" style="border-left: 3px solid var(--neon-blue)">
+                <h4>办公室零食包 <span class="points">30 PTS</span></h4>
+                <p>能量补给站，拯救3点饥饿时光，与团队小伙伴分享快乐。</p>
+            </div>
+            
+            <div class="highlight-text">每天轻松互动，周周都有小惊喜！</div>
+        </div>
+        <button class="nav-btn" onclick="nextPage(5)">解锁更多奖励 ➔</button>
+    </div>
+
+    <!-- P5: 品质生活家 -->
+    <div id="page5" class="page page-5">
+        <h2 style="color: var(--neon-green)">ENERGY LEVEL 2</h2>
+        <div class="content-card">
+            <div class="reward-icon">🛒</div>
+            <div class="reward-title" style="color: var(--neon-green)">品质生活家</div>
+            <div class="reward-subtitle">提升生活品质，用积分兑换心仪好物</div>
+            
+            <div class="reward-points energy-glow" style="color: var(--neon-green)">200 PTS</div>
+            
+            <div class="reward-desc">
+                <p>💳 <b>京东/购物卡</b> - 自由选购，满足你的购物欲</p>
+                <p>🎬 <b>视频平台年卡</b> - 追剧追综，放松时光</p>
+                <p>📚 <b>当当图书券</b> - 精神食粮，投资自我成长</p>
+            </div>
+            
+            <div class="highlight-text">"每一次点赞，都在为更好的生活添砖加瓦"</div>
+            
+            <div style="margin-top: 15px; font-size: 0.75rem; color: #aaa; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px;">
+                <p>🎯 目标指南：每天互动 + 每周投稿 = 1个月达成</p>
+            </div>
+        </div>
+        <button class="nav-btn" onclick="nextPage(6)">追求更高自由 ➔</button>
+    </div>
+
+    <!-- P6: 时间掌控者 -->
+    <div id="page6" class="page page-6">
+        <h2 style="color: var(--neon-purple)">ENERGY LEVEL 3</h2>
+        <div class="content-card">
+            <div class="reward-icon">⏰</div>
+            <div class="reward-title" style="color: var(--neon-purple)">时间掌控者</div>
+            <div class="reward-subtitle">最珍贵的礼物，是属于自己的时间</div>
+            
+            <div class="gift-card" style="border-left: 3px solid var(--neon-purple)">
+                <h4>半天带薪假 <span class="points" style="color: var(--neon-purple)">250 PTS</span></h4>
+                <p>无需理由，说走就走。睡个懒觉、看场电影、陪伴家人，自由安排美好时光。</p>
+                <p style="color: var(--neon-purple); font-size: 0.7rem; margin-top: 5px;">🌟 季度明星员工专属福利价</p>
+            </div>
+            
+            <div class="gift-card" style="border-left: 3px solid var(--neon-purple)">
+                <h4>弹性工作日 <span class="points" style="color: var(--neon-purple)">150 PTS</span></h4>
+                <p>避开早高峰，享受悠闲早晨。或提前下班，迎接夕阳。</p>
+            </div>
+            
+            <div class="reward-desc" style="margin-top: 15px;">
+                <p>🕐 <b>时间就是货币</b>，在这里你可以用努力兑换自由</p>
+                <p>💪 <b>完成挑战任务</b>，还可获得时间加成券！</p>
+            </div>
+        </div>
+        <button class="nav-btn" onclick="nextPage(7)">进阶特权体验 ➔</button>
+    </div>
+
+    <!-- P7: 尊享特权层 -->
+    <div id="page7" class="page page-7">
+        <h2 style="color: var(--neon-orange)">ENERGY LEVEL 4</h2>
+        <div class="content-card">
+            <div class="reward-icon">👑</div>
+            <div class="reward-title" style="color: var(--neon-orange)">尊享特权层</div>
+            <div class="reward-subtitle">精英专属体验，职场高光时刻</div>
+            
+            <div class="reward-points energy-glow" style="color: var(--neon-orange)">500 PTS</div>
+            
+            <div class="reward-desc">
+                <p>☕ <b>总经理下午茶</b> - 与高管面对面交流，分享见解</p>
+                <p style="color: var(--neon-orange)">🌟 私人定制主题，你的话题你做主</p>
+                
+                <p>🚗 <b>专属停车位</b> - 一个月免抢车位特权</p>
+                
+                <p>🎁 <b>生日特权包</b> - 豪华生日礼盒 + 团队祝福视频</p>
+            </div>
+            
+            <div style="background: rgba(255,123,0,0.1); padding: 10px; border-radius: 8px; margin: 15px 0; border: 1px solid var(--neon-orange)">
+                <p style="font-size: 0.8rem; color: var(--neon-orange);">"这不是消费，这是投资你的职场影响力"</p>
+            </div>
+        </div>
+        <button class="nav-btn" onclick="nextPage(8)">冲击巅峰荣耀 ➔</button>
+    </div>
+
+    <!-- P8: 职场加速器 -->
+    <div id="page8" class="page page-8">
+        <h2 style="color: var(--neon-pink)">ENERGY LEVEL 5</h2>
+        <div class="content-card">
+            <div class="reward-icon">🚀</div>
+            <div class="reward-title" style="color: var(--neon-pink)">职场加速器</div>
+            <div class="reward-subtitle">为你的职业生涯按下加速键</div>
+            
+            <div class="gift-card" style="border-left: 3px solid var(--neon-pink)">
+                <h4>绩效加分 <span class="points" style="color: var(--neon-pink)">1000 PTS</span></h4>
+                <p>直接体现在季度/年度绩效考核中，影响评优、晋升与奖金。</p>
+                <p style="color: var(--neon-pink); font-size: 0.7rem; margin-top: 5px;">💼 职业发展的黄金筹码</p>
+            </div>
+            
+            <div class="gift-card" style="border-left: 3px solid var(--neon-pink)">
+                <h4>培训基金 <span class="points" style="color: var(--neon-pink)">800 PTS</span></h4>
+                <p>用于外部课程、行业会议、认证考试，公司报销支持。</p>
+            </div>
+            
+            <div class="gift-card" style="border-left: 3px solid var(--neon-pink)">
+                <h4>高管导师制 <span class="points" style="color: var(--neon-pink)">1200 PTS</span></h4>
+                <p>一对一高管指导，获得职业发展建议与人脉资源。</p>
+            </div>
+            
+            <div class="highlight-text" style="color: var(--neon-pink); margin-top: 15px;">
+                "这不仅仅是积分，这是你未来薪水的预付款"
+            </div>
+        </div>
+        <button class="nav-btn" onclick="nextPage(9)">终极大奖揭晓 ➔</button>
+    </div>
+
+    <!-- P9: 终极梦想家 -->
+    <div id="page9" class="page page-9">
+        <h2 style="color: var(--neon-yellow)">ENERGY LEVEL ∞</h2>
+        <div class="content-card">
+            <div class="reward-icon">🏆</div>
+            <div class="reward-title" style="color: var(--neon-yellow)">终极梦想家</div>
+            <div class="reward-subtitle">年度巅峰荣耀，值得全年奋斗</div>
+            
+            <div class="reward-points energy-glow" style="color: var(--neon-yellow); font-size: 3rem;">2000 PTS</div>
+            
+            <div style="background: linear-gradient(45deg, rgba(255,240,0,0.1), rgba(255,123,0,0.1)); padding: 15px; border-radius: 10px; margin: 15px 0; border: 2px solid var(--neon-yellow)">
+                <h3 style="color: var(--neon-yellow); margin-bottom: 10px;">年度团队旅游</h3>
+                <p style="font-size: 0.85rem;">巴厘岛阳光沙滩 / 日本樱花之旅 / 北欧极光探索</p>
+                <p style="font-size: 0.75rem; color: #ffd700; margin-top: 8px;">✈️ 全包式豪华旅行，五星住宿，专属纪念</p>
+            </div>
+            
+            <div class="reward-desc">
+                <p>🎯 <b>部门冠军额外奖励</b>：旅游预算提升30%</p>
+                <p>🌟 <b>个人积分王</b>：头等舱升级 + 旅游购物津贴</p>
+                <p>📸 <b>旅行Vlog之星</b>：额外获得专业摄影器材套装</p>
+            </div>
+            
+            <div style="margin-top: 20px; padding: 10px; border: 1px solid rgba(255,240,0,0.3); border-radius: 8px;">
+                <p style="font-size: 0.8rem; color: #ffd700;">"这不是终点，而是新篇章的起点。每一次互动，都在书写你的荣耀之路。"</p>
+            </div>
+        </div>
+        <button class="nav-btn" onclick="nextPage(10)">立即加入征程 ➔</button>
+    </div>
+
+    <!-- P10: 加入小程序 (终点页) -->
+    <div id="page10" class="page">
+        <h2>READY TO JOIN?</h2>
+        <div class="content-card">
+            <div class="reward-icon">🚀</div>
+            <p style="font-size: 0.85rem; margin-bottom: 15px;">你的星途，由此启航</p>
+            <div class="qr-section">
+                <img src="mini_program_qr.jpg" alt="小程序码" class="qr-code">
+                <p style="font-size: 0.75rem; color: var(--neon-blue); margin-top: 8px;">长按识别小程序码立即参与</p>
+            </div>
+            
+            <button class="nav-btn" style="background: var(--neon-blue); color: #000; width: 100%; margin-top: 20px;" 
+                onclick="window.location.href='https://mp.weixin.qq.com/s/Your_Article_Link_With_MiniProgram_Entry'">
+                立即启程，兑换未来
+            </button>
+
+            <div class="join-link">
+                接口路径：pages/portal/join/join?scene=206555_f41f60c26ce149cd
+            </div>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.7rem; color: #555;" onclick="nextPage(1)">重新查看奖励</p>
+    </div>
+
+    <script>
+        const totalPages = 10;
+        function nextPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + num).classList.add('active');
+            document.getElementById('progress-fill').style.width = (num / totalPages * 100) + '%';
+            
+            // 为奖励页面添加专属背景色
+            if (num >= 4 && num <= 9) {
+                document.body.style.backgroundColor = getPageColor(num);
+            } else {
+                document.body.style.backgroundColor = 'var(--dark-bg)';
+            }
+        }
+        
+        function getPageColor(pageNum) {
+            const colors = {
+                4: '#050b18', // 保持原背景
+                5: '#051810',
+                6: '#100518',
+                7: '#181005',
+                8: '#180510',
+                9: '#181505'
+            };
+            return colors[pageNum] || 'var(--dark-bg)';
+        }
+
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            nextPage(1);
+        });
+    </script>
+</body>
+</html>
